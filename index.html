@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aasa | Home Decor & Amazon Finds</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --warm: #c8a882;
+    --warm-dark: #a0784e;
+    --warm-light: #f7f1eb;
+    --green: #7a9e78;
+    --text: #2c2420;
+    --text-soft: #7a6a60;
+    --white: #ffffff;
+    --border: rgba(200, 168, 130, 0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #faf7f4;
+    color: var(--text);
+  }
+
+  /* NAV */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--warm-dark);
+    letter-spacing: 0.5px;
+  }
+
+  .logo span {
+    font-style: italic;
+    color: var(--warm);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--text-soft);
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--warm-dark); }
+
+  /* HERO */
+  .hero {
+    background: var(--warm-light);
+    padding: 80px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 200px; height: 200px;
+    background: rgba(200,168,130,0.08);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -40px;
+    width: 260px; height: 260px;
+    background: rgba(122,158,120,0.06);
+    border-radius: 50%;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--warm);
+    background: rgba(200,168,130,0.12);
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 400;
+    color: var(--warm-dark);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--warm);
+  }
+
+  .hero p {
+    font-size: 16px;
+    color: var(--text-soft);
+    margin-bottom: 32px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    background: var(--warm-dark);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .hero-btn:hover {
+    background: var(--text);
+    transform: translateY(-1px);
+  }
+
+  /* DISCLOSURE */
+  .disclosure {
+    background: rgba(200,168,130,0.08);
+    border-left: 3px solid var(--warm);
+    padding: 12px 40px;
+    font-size: 12px;
+    color: var(--text-soft);
+    text-align: center;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 60px 40px;
+  }
+
+  .section-alt {
+    background: var(--white);
+  }
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .section-title .tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--warm);
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--warm-dark);
+  }
+
+  /* ROOM GRID */
+  .room-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .room-card {
+    background: var(--warm-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .room-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--warm);
+  }
+
+  .room-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--white);
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+  }
+
+  .room-card p {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--warm-dark);
+  }
+
+  /* PRODUCT GRID */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .product-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(160,120,78,0.12);
+  }
+
+  .product-img {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-size: 48px;
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-green { background: var(--green); color: var(--white); }
+  .badge-warm { background: var(--warm); color: var(--white); }
+  .badge-purple { background: #9b7ab8; color: var(--white); }
+
+  .product-body {
+    padding: 16px;
+  }
+
+  .product-body h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .product-body .desc {
+    font-size: 12px;
+    color: var(--text-soft);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .stars {
+    color: var(--warm);
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .review-snippet {
+    font-size: 12px;
+    color: var(--text-soft);
+    font-style: italic;
+    border-left: 2px solid var(--warm);
+    padding-left: 10px;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .amazon-btn {
+    display: block;
+    background: var(--warm-dark);
+    color: var(--white);
+    text-align: center;
+    padding: 11px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: background 0.2s;
+  }
+
+  .amazon-btn:hover { background: var(--text); }
+
+  .amazon-btn::before {
+    content: '🛒 ';
+    font-size: 13px;
+  }
+
+  /* BLOG GRID */
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .blog-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform 0.2s;
+  }
+
+  .blog-card:hover { transform: translateY(-3px); }
+
+  .blog-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .blog-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .blog-card p {
+    font-size: 13px;
+    color: var(--text-soft);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .read-more {
+    font-size: 12px;
+    color: var(--warm-dark);
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .read-more::after { content: ' →'; }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--warm-dark);
+    padding: 60px 40px;
+    text-align: center;
+    color: var(--white);
+  }
+
+  .newsletter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+
+  .newsletter p {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 24px;
+  }
+
+  .newsletter-form {
+    display: flex;
+    gap: 10px;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+  }
+
+  .newsletter-form button {
+    background: var(--warm);
+    color: var(--white);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+
+  .newsletter-form button:hover { background: #b8906a; }
+
+  /* FOOTER */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,0.5);
+    padding: 24px 40px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  footer a { color: var(--warm); text-decoration: none; }
+
+  @media (max-width: 768px) {
+    .room-grid { grid-template-columns: repeat(2, 1fr); }
+    .product-grid { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+    nav { padding: 0 20px; }
+    .nav-links { gap: 16px; }
+    .section { padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Aasa | <span>Home Decor</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Amazon Finds</a></li>
+    <li><a href="#">Room Ideas</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-tag">Welcome to Aasa's Space</span>
+  <h1>Beautiful Homes on a <em>Budget</em></h1>
+  <p>Handpicked Amazon home decor finds, honest reviews & styling ideas — so you never waste money on the wrong product.</p>
+  <a href="#finds" class="hero-btn">Shop My Favorites</a>
+</section>
+
+<!-- AFFILIATE DISCLOSURE -->
+<div class="disclosure">
+  This site contains affiliate links. As an Amazon Associate I earn from qualifying purchases — at no extra cost to you.
+</div>
+
+<!-- SHOP BY ROOM -->
+<section class="section section-alt">
+  <div class="section-title">
+    <span class="tag">Browse by Space</span>
+    <h2>Shop by Room</h2>
+  </div>
+  <div class="room-grid">
+    <div class="room-card">
+      <div class="room-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect x="2" y="10" width="18" height="10" rx="1.5" stroke="#c8a882" stroke-width="1.3"/>
+          <path d="M1 10h20M6 10V7a5 5 0 0110 0v3" stroke="#c8a882" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p>Living Room</p>
+    </div>
+    <div class="room-card">
+      <div class="room-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect x="2" y="9" width="18" height="11" rx="1.5" stroke="#c8a882" stroke-width="1.3"/>
+          <rect x="6" y="5" width="10" height="4" rx="1" stroke="#c8a882" stroke-width="1.3"/>
+          <line x1="11" y1="20" x2="11" y2="22" stroke="#c8a882" stroke-width="1.3"/>
+        </svg>
+      </div>
+      <p>Bedroom</p>
+    </div>
+    <div class="room-card">
+      <div class="room-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <path d="M3 20V7l8-5 8 5v13H3z" stroke="#c8a882" stroke-width="1.3" stroke-linejoin="round"/>
+          <rect x="8" y="12" width="6" height="8" rx="0.5" stroke="#c8a882" stroke-width="1.3"/>
+        </svg>
+      </div>
+      <p>Kitchen</p>
+    </div>
+    <div class="room-card">
+      <div class="room-icon">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect x="3" y="8" width="16" height="10" rx="2" stroke="#c8a882" stroke-width="1.3"/>
+          <path d="M7 8V6a4 4 0 018 0v2" stroke="#c8a882" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="11" cy="13" r="1.5" fill="#c8a882"/>
+        </svg>
+      </div>
+      <p>Bathroom</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED AMAZON FINDS -->
+<section class="section" id="finds">
+  <div class="section-title">
+    <span class="tag">Handpicked for You</span>
+    <h2>This Week's Amazon Finds</h2>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="product-img" style="background: #f0e8de;">
+        🪴
+        <span class="product-badge badge-green">Top Pick</span>
+      </div>
+      <div class="product-body">
+        <h3>Boho Macrame Wall Hanging</h3>
+        <div class="stars">★★★★★ <span style="color:#7a6a60; font-size:11px;">(2,847 reviews)</span></div>
+        <p class="desc">Handwoven cotton rope wall decor. Perfect for living room accent walls. Available in 3 sizes.</p>
+        <div class="review-snippet">"Exactly as pictured! Adds so much warmth to my living room. Quality is amazing for the price."</div>
+        <a href="YOUR_AMAZON_AFFILIATE_LINK_HERE" class="amazon-btn" target="_blank">Check Current Price on Amazon</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background: #e5ede2;">
+        🏺
+        <span class="product-badge badge-warm">Bestseller</span>
+      </div>
+      <div class="product-body">
+        <h3>Ceramic Vase Set of 3</h3>
+        <div class="stars">★★★★☆ <span style="color:#7a6a60; font-size:11px;">(1,203 reviews)</span></div>
+        <p class="desc">Minimalist matte finish vases. Perfect for dried flowers and pampas grass. 3 coordinating sizes.</p>
+        <div class="review-snippet">"These look SO expensive but are very affordable. Perfect for my pampas grass display!"</div>
+        <a href="YOUR_AMAZON_AFFILIATE_LINK_HERE" class="amazon-btn" target="_blank">Check Current Price on Amazon</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background: #ede8f0;">
+        ✨
+        <span class="product-badge badge-purple">New Find</span>
+      </div>
+      <div class="product-body">
+        <h3>LED Fairy String Lights</h3>
+        <div class="stars">★★★★★ <span style="color:#7a6a60; font-size:11px;">(5,612 reviews)</span></div>
+        <p class="desc">Warm white, 33ft, USB powered. Instantly transforms any bedroom into a cozy retreat.</p>
+        <div class="review-snippet">"I bought 3 sets for my bedroom. Creates the most magical warm ambiance at night!"</div>
+        <a href="YOUR_AMAZON_AFFILIATE_LINK_HERE" class="amazon-btn" target="_blank">Check Current Price on Amazon</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background: #fdf5e8;">
+        🕯️
+        <span class="product-badge badge-warm">Fan Fave</span>
+      </div>
+      <div class="product-body">
+        <h3>Rattan Candle Holders Set</h3>
+        <div class="stars">★★★★★ <span style="color:#7a6a60; font-size:11px;">(987 reviews)</span></div>
+        <p class="desc">Natural rattan with glass insert. Set of 2. Adds instant boho warmth to any shelf or table.</p>
+        <div class="review-snippet">"These are exactly what my living room needed. They look gorgeous on my coffee table!"</div>
+        <a href="YOUR_AMAZON_AFFILIATE_LINK_HERE" class="amazon-btn" target="_blank">Check Current Price on Amazon</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background: #e2ede8;">
+        🪞
+        <span class="product-badge badge-green">Editor's Pick</span>
+      </div>
+      <div class="product-body">
+        <h3>Arch Wall Mirror</h3>
+        <div class="stars">★★★★☆ <span style="color:#7a6a60; font-size:11px;">(743 reviews)</span></div>
+        <p class="desc">Gold arch frame, 24x36 inch. Makes any room feel larger and more luxurious instantly.</p>
+        <div class="review-snippet">"This mirror completely changed my entryway. Everyone asks where I got it. Love it!"</div>
+        <a href="YOUR_AMAZON_AFFILIATE_LINK_HERE" class="amazon-btn" target="_blank">Check Current Price on Amazon</a>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img" style="background: #f0edf5;">
+        🛋️
+        <span class="product-badge badge-purple">Trending</span>
+      </div>
+      <div class="product-body">
+        <h3>Velvet Throw Pillow Covers</h3>
+        <div class="stars">★★★★★ <span style="color:#7a6a60; font-size:11px;">(3,291 reviews)</span></div>
+        <p class="desc">Set of 4, multiple colors. Soft velvet fabric. Instantly refreshes your sofa for any season.</p>
+        <div class="review-snippet">"Unbelievable quality for the price. I've bought these 3 times in different colors!"</div>
+        <a href="YOUR_AMAZON_AFFILIATE_LINK_HERE" class="amazon-btn" target="_blank">Check Current Price on Amazon</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="section section-alt">
+  <div class="section-title">
+    <span class="tag">Tips & Inspiration</span>
+    <h2>From the Blog</h2>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-tag" style="color: var(--green);">Room Makeover</div>
+      <h3>10 Amazon Finds That Transformed My Living Room Under $100</h3>
+      <p>I spent one weekend completely refreshing my living room using only Amazon products. Here's everything I bought, what I loved, and what I would skip...</p>
+      <a href="#" class="read-more">Read the full article</a>
+    </div>
+    <div class="blog-card">
+      <div class="blog-tag" style="color: var(--warm);">Buying Guide</div>
+      <h3>Best Aesthetic Desk Setup Items on Amazon Right Now</h3>
+      <p>Whether you work from home or just want a beautiful desk corner, these picks will make your space completely Pinterest-worthy without breaking the bank...</p>
+      <a href="#" class="read-more">Read the full article</a>
+    </div>
+    <div class="blog-card">
+      <div class="blog-tag" style="color: #9b7ab8;">Seasonal</div>
+      <h3>Cozy Bedroom Refresh: 8 Affordable Finds for a Hotel-like Feel</h3>
+      <p>You don't need to spend thousands to have a bedroom that feels like a luxury hotel. These 8 Amazon picks are the secret to that elevated look...</p>
+      <a href="#" class="read-more">Read the full article</a>
+    </div>
+    <div class="blog-card">
+      <div class="blog-tag" style="color: var(--warm-dark);">Tips</div>
+      <h3>How I Style Shelves Like an Interior Designer (Using Amazon)</h3>
+      <p>The rule of threes, layering heights, mixing textures — I'll show you every trick I use to style shelves that look professionally designed...</p>
+      <a href="#" class="read-more">Read the full article</a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2>Never Miss a Find</h2>
+  <p>Get my weekly Amazon home decor picks delivered straight to your inbox</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="your@email.com">
+    <button>Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Aasa | Home Decor & Amazon Finds</p>
+  <p style="margin-top:6px;">
+    <a href="#">Privacy Policy</a> &nbsp;·&nbsp;
+    <a href="#">Affiliate Disclosure</a> &nbsp;·&nbsp;
+    <a href="#">Contact</a>
+  </p>
+  <p style="margin-top:10px; font-size:11px;">
+    As an Amazon Associate I earn from qualifying purchases. Product prices and availability are accurate as of the date/time indicated and are subject to change.
+  </p>
+</footer>
+
+</body>
+</html>
